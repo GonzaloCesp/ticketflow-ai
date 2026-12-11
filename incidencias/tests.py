@@ -1,8 +1,18 @@
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import AnonymousUser, Group
 from django.test import TestCase
+from django.utils import timezone
+from rest_framework.test import APIRequestFactory
+
+from inteligencia_artificial.permissions import PermisoAnalisisIA
 
 from .models import Categoria, Incidencia
+from .permissions import PermisoIncidencias, PermisoCategorias
+from .selectors import (
+    obtener_incidencias_visibles,
+    obtener_categorias_visibles,
+)
 from .serializers import (
     CategoriaSerializer,
     IncidenciaListaSerializer,
@@ -10,18 +20,6 @@ from .serializers import (
     IncidenciaCreacionSerializer,
     IncidenciaSolicitanteSerializer,
     IncidenciaSoporteSerializer,
-)
-
-from django.contrib.auth.models import AnonymousUser, Group
-from django.utils import timezone
-from rest_framework.test import APIRequestFactory
-
-from inteligencia_artificial.permissions import PermisoAnalisisIA
-
-from .permissions import PermisoIncidencias, PermisoCategorias
-from .selectors import (
-    obtener_incidencias_visibles,
-    obtener_categorias_visibles,
 )
 
 

@@ -11,6 +11,7 @@ admin.site.site_url = None
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/incidencias/", include("incidencias.api_urls")),
     path("", include("usuarios.urls")),
     path("", include("incidencias.urls")),
 ]

@@ -1,5 +1,7 @@
-from rest_framework import serializers
 from collections.abc import Mapping
+
+from django.http import QueryDict
+from rest_framework import serializers
 
 from .models import Categoria, Incidencia
 
@@ -7,6 +9,10 @@ from .models import Categoria, Incidencia
 class SerializadorEscrituraEstricto:
 
     def to_internal_value(self, data):
+        if isinstance(data, QueryDict):
+            data = data.copy()
+            data.pop("csrfmiddlewaretoken", None)
+
         if isinstance(data, Mapping):
             campos_permitidos = {
                 nombre
