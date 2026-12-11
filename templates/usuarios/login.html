@@ -1,52 +1,145 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Iniciar sesión | TicketFlow AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 
-<body>
-    <main>
-        <h1>TicketFlow AI</h1>
+<body class="pagina-login">
 
-        <p>Sistema de gestión de incidencias de soporte informático</p>
+    <main class="login-distribucion">
 
-        <h2>Iniciar sesión</h2>
+        <section class="login-presentacion">
 
-        <form method="post" action="{% url 'usuarios:login' %}">
-            {% csrf_token %}
+            <div class="marca">
 
-            {% if form.non_field_errors %}
-            <div role="alert">
-                {% for error in form.non_field_errors %}
-                <p>{{ error }}</p>
-                {% endfor %}
-            </div>
-            {% endif %}
+                <span class="marca-icono">
 
-            <div>
-                {{ form.username.label_tag }}
-                {{ form.username }}
-                {{ form.username.errors }}
-            </div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 
-            <div>
-                {{ form.password.label_tag }}
-                {{ form.password }}
-                {{ form.password.errors }}
+                        <path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z" />
+                        <path d="M13 5v3m0 3v2m0 3v3" />
+
+                    </svg>
+
+                </span>
+
+                <span class="marca-texto">
+                    <strong>TicketFlow AI</strong>
+                    <small>Gestión de incidencias</small>
+                </span>
+
             </div>
 
-            {% if next %}
-            <input type="hidden" name="next" value="{{ next }}">
-            {% endif %}
+            <div class="login-presentacion-contenido">
 
-            <button type="submit">Iniciar sesión</button>
-        </form>
+                <span class="login-subtitulo">
+                    Plataforma de soporte
+                </span>
 
-        <p>Acceso exclusivo para usuarios autorizados.</p>
+                <h1>Gestiona incidencias de forma inteligente.</h1>
+
+                <p>
+                    Centraliza solicitudes, organiza prioridades
+                    y facilita el trabajo del equipo de soporte.
+                </p>
+
+                <ul class="login-caracteristicas">
+
+                    <li>Gestión centralizada de incidencias</li>
+                    <li>Clasificación asistida por IA</li>
+                    <li>Seguimiento y resolución</li>
+
+                </ul>
+
+            </div>
+
+            <footer class="login-pie">
+
+                Sistema de gestión de incidencias de soporte informático
+
+            </footer>
+
+        </section>
+
+        <section class="login-acceso">
+
+            <div class="login-tarjeta">
+
+                <header class="login-encabezado">
+
+                    <h2>Iniciar sesión</h2>
+
+                    <p>Ingresa tus credenciales para continuar.</p>
+
+                </header>
+
+                <form method="post" action="{% url 'usuarios:login' %}">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+
+                    <div class="alerta error" role="alert">
+
+                        {% for error in form.non_field_errors %}
+
+                        <p>{{ error }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% endif %}
+
+                    <div class="campo-formulario">
+
+                        {{ form.username.label_tag }}
+                        {{ form.username }}
+                        {{ form.username.errors }}
+
+                    </div>
+
+                    <div class="campo-formulario">
+
+                        {{ form.password.label_tag }}
+                        {{ form.password }}
+                        {{ form.password.errors }}
+
+                    </div>
+
+                    {% if next %}
+
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    {% endif %}
+
+                    <button type="submit" class="boton boton-primario login-boton">
+
+                        Iniciar sesión
+
+                    </button>
+
+                </form>
+
+                <p class="login-aviso">
+
+                    Acceso exclusivo para usuarios autorizados.
+
+                </p>
+
+            </div>
+
+        </section>
+
     </main>
+
 </body>
 
 </html>

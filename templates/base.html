@@ -1,0 +1,201 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block titulo %}TicketFlow AI{% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+    {% block estilos %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="aplicacion">
+
+        <aside class="menu-lateral" id="menu-lateral">
+
+            <a class="marca" href="{% url 'incidencias:dashboard' %}">
+
+                <span class="marca-icono">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+
+                        <path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z" />
+                        <path d="M13 5v3m0 3v2m0 3v3" />
+
+                    </svg>
+                </span>
+
+                <span class="marca-texto">
+                    <strong>TicketFlow AI</strong>
+                    <small>Gestión de incidencias</small>
+                </span>
+
+            </a>
+
+            <nav class="navegacion" aria-label="Navegación principal">
+
+                <p class="navegacion-titulo">
+                    Espacio de trabajo
+                </p>
+
+                <a href="{% url 'incidencias:dashboard' %}"
+                    class="navegacion-enlace{% if request.resolver_match.url_name == 'dashboard' %} activo{% endif %}"
+                    {% if request.resolver_match.url_name == 'dashboard' %} aria-current="page" {% endif %}>
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+
+                    </svg>
+
+                    <span>Panel principal</span>
+
+                </a>
+
+                {% block navegacion %}{% endblock %}
+
+            </nav>
+
+            <div class="menu-inferior">
+
+                <div class="usuario">
+
+                    <span class="usuario-avatar">
+                        {{ request.user.username|first|upper }}
+                    </span>
+
+                    <div class="usuario-datos">
+
+                        <strong>
+                            {{ request.user.username }}
+                        </strong>
+
+                        <small>
+                            {% if perfil == "soporte" %}
+                            Soporte técnico
+                            {% elif perfil == "solicitante" %}
+                            Solicitante
+                            {% endif %}
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <form method="post" action="{% url 'usuarios:logout' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="boton-salir">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            aria-hidden="true">
+
+                            <path d="M10 17l5-5-5-5" />
+                            <path d="M15 12H3" />
+                            <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" />
+
+                        </svg>
+
+                        Cerrar sesión
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <div class="area-principal">
+
+            <header class="barra-superior">
+
+                <button type="button" class="boton-menu" id="boton-menu" aria-label="Abrir menú de navegación"
+                    aria-controls="menu-lateral" aria-expanded="false">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+
+                    </svg>
+
+                </button>
+
+                <div class="ruta-navegacion">
+
+                    <span>Espacio de trabajo</span>
+
+                    <span aria-hidden="true">/</span>
+
+                    <strong>
+                        {% block ruta %}Panel principal{% endblock %}
+                    </strong>
+
+                </div>
+
+                <span class="perfil-superior">
+
+                    {% if perfil == "soporte" %}
+                    Soporte técnico
+                    {% elif perfil == "solicitante" %}
+                    Solicitante
+                    {% endif %}
+
+                </span>
+
+            </header>
+
+            <main class="contenido" id="contenido-principal">
+
+                {% if messages %}
+
+                <div class="mensajes">
+
+                    {% for message in messages %}
+
+                    <div class="alerta {{ message.tags }}" role="status">
+
+                        {{ message }}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+                {% block contenido %}{% endblock %}
+
+            </main>
+
+            <footer class="pie-pagina">
+
+                <span>TicketFlow AI</span>
+
+                <span>Sistema de gestión de incidencias</span>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="{% static 'js/principal.js' %}" defer></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

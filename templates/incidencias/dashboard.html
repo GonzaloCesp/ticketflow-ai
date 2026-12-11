@@ -1,39 +1,49 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel principal | TicketFlow AI</title>
-</head>
+{% block titulo %}Panel principal | TicketFlow AI{% endblock %}
 
-<body>
-    <header>
-        <h1>TicketFlow AI</h1>
+{% block ruta %}Panel principal{% endblock %}
 
-        <form method="post" action="{% url 'usuarios:logout' %}">
-            {% csrf_token %}
-            <button type="submit">Cerrar sesión</button>
-        </form>
-    </header>
+{% block contenido %}
 
-    <main>
-        <h2>Panel principal</h2>
+<section class="encabezado-pagina">
 
-        <p>Bienvenido, {{ request.user.get_full_name|default:request.user.username }}.</p>
+    <div>
+
+        <h1>Panel principal</h1>
+
+        <p>
+            Bienvenido, {{ request.user.get_full_name|default:request.user.username }}.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="tarjeta">
+
+    {% if perfil == "solicitante" %}
+
+    <h2>Área de solicitantes</h2>
+
+    <p>Desde aquí podrás registrar y consultar tus incidencias.</p>
+
+    {% elif perfil == "soporte" %}
+
+    <h2>Área de soporte</h2>
+
+    <p>Desde aquí podrás gestionar las incidencias del sistema.</p>
+
+    {% endif %}
+
+    <div class="informacion-sesion">
 
         <p>Nombre de usuario: {{ request.user.username }}</p>
 
         <p>Perfil funcional: {{ perfil|capfirst }}</p>
 
-        {% if perfil == "solicitante" %}
-        <h3>Área de solicitantes</h3>
-        <p>Desde aquí podrás registrar y consultar tus incidencias.</p>
-        {% elif perfil == "soporte" %}
-        <h3>Área de soporte</h3>
-        <p>Desde aquí podrás gestionar las incidencias del sistema.</p>
-        {% endif %}
-    </main>
-</body>
+    </div>
 
-</html>
+</section>
+
+{% endblock %}
