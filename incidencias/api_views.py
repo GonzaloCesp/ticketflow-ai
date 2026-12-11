@@ -1,4 +1,3 @@
-
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
 from django.utils import timezone
@@ -8,10 +7,15 @@ from rest_framework.response import Response
 
 from usuarios.perfiles import es_soporte
 
-from .models import Incidencia
-from .permissions import PermisoIncidencias
-from .selectors import obtener_incidencias_visibles
+from .models import Categoria, Incidencia
+from .permissions import PermisoCategorias, PermisoIncidencias
+from .selectors import (
+    obtener_categorias_visibles,
+    obtener_incidencias_visibles,
+)
+
 from .serializers import (
+    CategoriaSerializer,
     IncidenciaListaSerializer,
     IncidenciaDetalleSerializer,
     IncidenciaCreacionSerializer,
@@ -178,6 +182,109 @@ class IncidenciaDetalleAPIView(
             incidencia,
             context=self.get_serializer_context(),
         )
+
+        return Response(
+            respuesta.data,
+            status=status.HTTP_200_OK,
+        )
+
+
+def guardar_categoria_validada(categoria):
+    try:
+        with transaction.atomic():
+            categoria.full_clean()
+            categoria.save()
+
+    except DjangoValidationError as error:
+        raise serializers.ValidationError(
+            error.message_dict
+            if hasattr(error, "message_dict")
+            else error.messages
+        ) from error
+
+    except IntegrityError as error:
+        raise serializers.ValidationError({
+            "detail": "No fue posible guardar la categoría."
+        }) from error
+
+    return categoria
+
+
+class CategoriaListaCreacionAPIView(
+    generics.ListCreateAPIView
+):
+    serializer_class = CategoriaSerializer
+    permission_classes = [PermisoCategorias]
+
+    http_method_names = [
+        "get",
+        "post",
+        "head",
+        "options",
+    ]
+
+    def get_queryset(self):
+        return obtener_categorias_visibles(
+            self.request.user
+        )
+
+    def create(self, request, *args, **kwargs):
+        serializador = self.get_serializer(
+            data=request.data
+        )
+
+        serializador.is_valid(raise_exception=True)
+
+        categoria = Categoria(
+            **serializador.validated_data
+        )
+
+        guardar_categoria_validada(categoria)
+
+        respuesta = self.get_serializer(categoria)
+
+        return Response(
+            respuesta.data,
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class CategoriaDetalleAPIView(
+    generics.RetrieveUpdateAPIView
+):
+    serializer_class = CategoriaSerializer
+    permission_classes = [PermisoCategorias]
+
+    http_method_names = [
+        "get",
+        "patch",
+        "head",
+        "options",
+    ]
+
+    def get_queryset(self):
+        return obtener_categorias_visibles(
+            self.request.user
+        )
+
+    def update(self, request, *args, **kwargs):
+        parcial = kwargs.pop("partial", False)
+        categoria = self.get_object()
+
+        serializador = self.get_serializer(
+            categoria,
+            data=request.data,
+            partial=parcial,
+        )
+
+        serializador.is_valid(raise_exception=True)
+
+        for campo, valor in serializador.validated_data.items():
+            setattr(categoria, campo, valor)
+
+        guardar_categoria_validada(categoria)
+
+        respuesta = self.get_serializer(categoria)
 
         return Response(
             respuesta.data,
