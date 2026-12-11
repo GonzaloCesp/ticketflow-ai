@@ -2,5 +2,6 @@ from django.apps import AppConfig
 
 
 class InteligenciaArtificialConfig(AppConfig):
-    default_auto_field = 'django.db.models.BigAutoField'
-    name = 'inteligencia_artificial'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "inteligencia_artificial"
+    verbose_name = "Inteligencia artificial"
