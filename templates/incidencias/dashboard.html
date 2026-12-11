@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel principal | TicketFlow AI</title>
+</head>
+
+<body>
+    <header>
+        <h1>TicketFlow AI</h1>
+
+        <form method="post" action="{% url 'usuarios:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </header>
+
+    <main>
+        <h2>Panel principal</h2>
+
+        <p>Bienvenido, {{ request.user.get_full_name|default:request.user.username }}.</p>
+
+        <p>Nombre de usuario: {{ request.user.username }}</p>
+
+        <p>Perfil funcional: {{ perfil|capfirst }}</p>
+
+        {% if perfil == "solicitante" %}
+        <h3>Área de solicitantes</h3>
+        <p>Desde aquí podrás registrar y consultar tus incidencias.</p>
+        {% elif perfil == "soporte" %}
+        <h3>Área de soporte</h3>
+        <p>Desde aquí podrás gestionar las incidencias del sistema.</p>
+        {% endif %}
+    </main>
+</body>
+
+</html>
