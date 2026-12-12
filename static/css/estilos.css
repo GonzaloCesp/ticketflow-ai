@@ -1232,3 +1232,342 @@ textarea {
         min-height: 200px;
     }
 }
+
+
+/* ========================================
+   17. Formularios de incidencias
+   ======================================== */
+
+.enlace-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--color-texto-secundario);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.enlace-volver:hover {
+    color: #2563eb;
+}
+
+.enlace-volver svg {
+    width: 18px;
+    height: 18px;
+}
+
+.tarjeta-formulario {
+    width: 100%;
+    max-width: 900px;
+}
+
+.formulario-encabezado {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.formulario-encabezado p {
+    margin-top: 8px;
+    color: var(--color-texto-secundario);
+    font-size: 14px;
+}
+
+.tarjeta-formulario .campo-formulario {
+    margin-bottom: 24px;
+}
+
+.tarjeta-formulario textarea {
+    min-height: 160px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.campo-informacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.contador-caracteres {
+    color: var(--color-texto-secundario);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.error-campo {
+    margin-top: 6px;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.tarjeta-formulario [aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.aviso-informativo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.aviso-informativo svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.aviso-informativo p {
+    margin: 0;
+}
+
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.acciones-formulario svg {
+    width: 18px;
+    height: 18px;
+}
+
+.boton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.tarjeta-formulario [hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .acciones-formulario {
+        flex-direction: column-reverse;
+    }
+
+    .acciones-formulario .boton {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .campo-informacion {
+        gap: 8px;
+    }
+
+    .tarjeta-formulario textarea {
+        min-height: 140px;
+    }
+}
+
+
+/* ========================================
+   18. Consulta y detalle de incidencias
+   ======================================== */
+
+.encabezado-con-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.encabezado-con-acciones svg {
+    width: 18px;
+    height: 18px;
+}
+
+.enlace-incidencia {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.enlace-incidencia:hover {
+    text-decoration: underline;
+}
+
+.listado-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--color-texto-secundario);
+}
+
+.detalle-identificador {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--color-texto-secundario);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.detalle-encabezado h1 {
+    overflow-wrap: anywhere;
+}
+
+.detalle-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.detalle-distribucion {
+    display: grid;
+    gap: 20px;
+    max-width: 1100px;
+}
+
+.detalle-tarjeta {
+    min-width: 0;
+}
+
+.detalle-tarjeta h2 {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.detalle-texto {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.detalle-texto-secundario {
+    color: var(--color-texto-secundario);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.detalle-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+}
+
+.detalle-datos dt {
+    margin-bottom: 6px;
+    color: var(--color-texto-secundario);
+    font-size: 13px;
+}
+
+.detalle-datos dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .detalle-datos {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .encabezado-con-acciones .boton {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* ========================================
+   19. Gestión de incidencias
+   ======================================== */
+
+.gestion-incidencia form {
+    margin-top: 24px;
+}
+
+.gestion-campos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gestion-incidencia .campo-formulario {
+    margin-bottom: 24px;
+}
+
+.gestion-incidencia select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background: #ffffff;
+    font: inherit;
+}
+
+.gestion-incidencia select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.gestion-incidencia [aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.gestion-incidencia .acciones-formulario {
+    margin-top: 24px;
+}
+
+.gestion-incidencia button svg,
+.zona-eliminacion button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.zona-eliminacion {
+    border: 1px solid #fecaca;
+}
+
+.zona-eliminacion h2 {
+    color: #b91c1c;
+}
+
+.zona-eliminacion .boton {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+
+    .gestion-campos {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

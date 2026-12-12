@@ -1,0 +1,216 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+{% if modo_edicion %}Editar incidencia{% else %}Nueva incidencia{% endif %} | TicketFlow AI
+{% endblock %}
+
+{% block ruta %}
+{% if modo_edicion %}Editar incidencia{% else %}Nueva incidencia{% endif %}
+{% endblock %}
+
+{% block contenido %}
+
+<a href="{% if modo_edicion %}{% url 'incidencias:detalle' incidencia.pk %}{% else %}{% url 'incidencias:dashboard' %}{% endif %}"
+    class="enlace-volver">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+    </svg>
+
+    {% if modo_edicion %}
+    Volver al detalle de la incidencia
+    {% else %}
+    Volver al panel principal
+    {% endif %}
+
+</a>
+
+<section class="encabezado-pagina">
+
+    <div>
+
+        {% if modo_edicion %}
+
+        <h1>Editar incidencia #{{ incidencia.id|stringformat:"03d" }}</h1>
+        <p>Actualiza la información de tu solicitud de soporte.</p>
+
+        {% else %}
+
+        <h1>Nueva incidencia</h1>
+        <p>Registra una solicitud de soporte técnico.</p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+<section class="tarjeta tarjeta-formulario">
+
+    <div class="formulario-encabezado">
+
+        <h2>Información de la incidencia</h2>
+
+        {% if modo_edicion %}
+        <p>Modifica el título o la descripción del problema.</p>
+        {% else %}
+        <p>Describe el problema que necesitas resolver.</p>
+        {% endif %}
+
+    </div>
+
+    <form id="formulario-incidencia"
+        method="post"
+        data-metodo="{% if modo_edicion %}PATCH{% else %}POST{% endif %}"
+        data-api-url="{% if modo_edicion %}{% url 'api_incidencias:detalle' incidencia.pk %}{% else %}{% url 'api_incidencias:lista_creacion' %}{% endif %}"
+        data-destino="{% if modo_edicion %}{% url 'incidencias:detalle' incidencia.pk %}{% else %}{% url 'incidencias:dashboard' %}{% endif %}">
+
+        {% csrf_token %}
+
+        <div id="resultado-incidencia"
+            class="alerta error"
+            role="alert"
+            hidden>
+        </div>
+
+        <div class="campo-formulario">
+
+            <label for="titulo">Título de la incidencia *</label>
+
+            <input type="text"
+                id="titulo"
+                name="titulo"
+                minlength="5"
+                maxlength="150"
+                value="{{ incidencia.titulo|default:'' }}"
+                placeholder="Ej. Problema de conexión a internet"
+                aria-describedby="ayuda-titulo error-titulo"
+                required>
+
+            <div class="campo-informacion">
+
+                <small id="ayuda-titulo" class="texto-ayuda">
+                    Entre 5 y 150 caracteres.
+                </small>
+
+                <small class="contador-caracteres" id="contador-titulo">
+                    0 / 150
+                </small>
+
+            </div>
+
+            <p class="error-campo" id="error-titulo" hidden></p>
+
+        </div>
+
+        <div class="campo-formulario">
+
+            <label for="descripcion">Descripción del problema *</label>
+
+            <textarea id="descripcion"
+                name="descripcion"
+                minlength="10"
+                maxlength="2000"
+                rows="7"
+                placeholder="Describe detalladamente el problema que estás experimentando..."
+                aria-describedby="ayuda-descripcion error-descripcion"
+                required>{{ incidencia.descripcion|default:'' }}</textarea>
+
+            <div class="campo-informacion">
+
+                <small id="ayuda-descripcion" class="texto-ayuda">
+                    Entre 10 y 2000 caracteres.
+                </small>
+
+                <small class="contador-caracteres" id="contador-descripcion">
+                    0 / 2000
+                </small>
+
+            </div>
+
+            <p class="error-campo" id="error-descripcion" hidden></p>
+
+        </div>
+
+        <div class="aviso-informativo">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v6M12 7h.01" />
+
+            </svg>
+
+            <p>
+
+                {% if modo_edicion %}
+
+                Puedes modificar esta incidencia mientras permanezca
+                en estado pendiente.
+
+                {% else %}
+
+                La incidencia será registrada como pendiente y
+                posteriormente será revisada por el equipo de soporte.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <div class="acciones-formulario">
+
+            <a href="{% if modo_edicion %}{% url 'incidencias:detalle' incidencia.pk %}{% else %}{% url 'incidencias:dashboard' %}{% endif %}"
+                class="boton boton-secundario">
+                Cancelar
+            </a>
+
+            <button type="submit"
+                class="boton boton-primario"
+                id="boton-registrar">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+
+                    {% if modo_edicion %}
+                    <path d="M5 12l4 4L19 6" />
+                    {% else %}
+                    <path d="M12 5v14M5 12h14" />
+                    {% endif %}
+
+                </svg>
+
+                <span>
+                    {% if modo_edicion %}
+                    Guardar cambios
+                    {% else %}
+                    Registrar incidencia
+                    {% endif %}
+                </span>
+
+            </button>
+
+        </div>
+
+        <noscript>
+            <p>Debes habilitar JavaScript para completar esta operación.</p>
+        </noscript>
+
+    </form>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{% static 'js/incidencias.js' %}" defer></script>
+
+{% endblock %}

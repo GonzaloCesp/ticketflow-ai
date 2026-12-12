@@ -1,0 +1,171 @@
+
+<section class="tarjeta detalle-tarjeta gestion-incidencia">
+
+    <h2>Gestión de la incidencia</h2>
+
+    <p class="detalle-texto-secundario">
+        Clasifica la solicitud, actualiza su estado y registra
+        la solución del problema.
+    </p>
+
+    <form id="formulario-gestion"
+        method="post"
+        data-api-url="{% url 'api_incidencias:detalle' incidencia.pk %}"
+        data-destino="{% url 'incidencias:listado' %}"
+        data-categoria-inicial="{{ incidencia.categoria_id|default_if_none:'' }}">
+
+        {% csrf_token %}
+
+        <div id="resultado-gestion"
+            class="alerta error"
+            role="alert"
+            hidden>
+        </div>
+
+        <div class="gestion-campos">
+
+            <div class="campo-formulario">
+
+                <label for="categoria">Categoría</label>
+
+                <select id="categoria" name="categoria">
+
+                    <option value="">Sin asignar</option>
+
+                    {% if incidencia.categoria and not incidencia.categoria.activa %}
+
+                    <option value="{{ incidencia.categoria_id }}" selected>
+                        {{ incidencia.categoria.nombre }} (inactiva)
+                    </option>
+
+                    {% endif %}
+
+                    {% for categoria in categorias_activas %}
+
+                    <option value="{{ categoria.pk }}"
+                        {% if incidencia.categoria_id == categoria.pk %}selected{% endif %}>
+                        {{ categoria.nombre }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="campo-formulario">
+
+                <label for="prioridad">Prioridad</label>
+
+                <select id="prioridad" name="prioridad">
+
+                    <option value="">Sin asignar</option>
+
+                    {% for valor, etiqueta in prioridades %}
+
+                    <option value="{{ valor }}"
+                        {% if incidencia.prioridad == valor %}selected{% endif %}>
+                        {{ etiqueta }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="campo-formulario">
+
+                <label for="estado">Estado</label>
+
+                <select id="estado" name="estado">
+
+                    {% for valor, etiqueta in estados_disponibles %}
+
+                    <option value="{{ valor }}"
+                        {% if incidencia.estado == valor %}selected{% endif %}>
+                        {{ etiqueta }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="campo-formulario">
+
+            <label for="resolucion">Resolución del problema</label>
+
+            <textarea id="resolucion"
+                name="resolucion"
+                maxlength="2000"
+                rows="6"
+                placeholder="Describe las acciones realizadas para solucionar el problema..."
+                aria-describedby="ayuda-resolucion">{{ incidencia.resolucion }}</textarea>
+
+            <div class="campo-informacion">
+
+                <small id="ayuda-resolucion" class="texto-ayuda">
+                    Obligatoria para marcar la incidencia como resuelta.
+                </small>
+
+                <small class="contador-caracteres" id="contador-resolucion">
+                    0 / 2000
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="acciones-formulario">
+
+            <button type="submit"
+                id="boton-guardar-gestion"
+                class="boton boton-primario">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+                    <path d="M5 12l4 4L19 6" />
+                </svg>
+
+                <span>Guardar cambios</span>
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<section class="tarjeta detalle-tarjeta zona-eliminacion">
+
+    <h2>Eliminar incidencia</h2>
+
+    <p class="detalle-texto-secundario">
+        Esta acción eliminará permanentemente la incidencia
+        y sus análisis de inteligencia artificial asociados.
+        No se puede deshacer.
+    </p>
+
+    <button type="button"
+        id="boton-eliminar-incidencia"
+        class="boton boton-peligro">
+
+        <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+
+            <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" />
+
+        </svg>
+
+        Eliminar incidencia
+
+    </button>
+
+</section>

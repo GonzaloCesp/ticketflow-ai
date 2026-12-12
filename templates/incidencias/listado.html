@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Incidencias | TicketFlow AI{% endblock %}
+
+{% block ruta %}Incidencias{% endblock %}
+
+{% block contenido %}
+
+<section class="encabezado-pagina encabezado-con-acciones">
+
+    <div>
+
+        {% if perfil == "soporte" %}
+        <h1>Incidencias</h1>
+        <p>Consulta y gestiona las solicitudes de soporte técnico.</p>
+        {% else %}
+        <h1>Mis incidencias</h1>
+        <p>Consulta y realiza el seguimiento de tus solicitudes.</p>
+        {% endif %}
+
+    </div>
+
+    <a href="{% url 'incidencias:crear' %}"
+        class="boton boton-primario">
+
+        <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+        </svg>
+
+        Nueva incidencia
+
+    </a>
+
+</section>
+
+{% include "incidencias/componentes/tabla_incidencias.html" %}
+
+{% if pagina.has_other_pages %}
+
+<nav class="paginacion" aria-label="Paginación de incidencias">
+
+    {% if pagina.has_previous %}
+
+    <a class="boton boton-secundario"
+        href="{% querystring pagina=pagina.previous_page_number %}">
+        Anterior
+    </a>
+
+    {% endif %}
+
+    <span>
+        Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}
+    </span>
+
+    {% if pagina.has_next %}
+
+    <a class="boton boton-secundario"
+        href="{% querystring pagina=pagina.next_page_number %}">
+        Siguiente
+    </a>
+
+    {% endif %}
+
+</nav>
+
+{% endif %}
+
+{% endblock %}

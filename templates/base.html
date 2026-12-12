@@ -61,6 +61,37 @@
                     <span>Panel principal</span>
 
                 </a>
+                                <a href="{% url 'incidencias:listado' %}"
+                class="navegacion-enlace{% if request.resolver_match.url_name == 'listado' or request.resolver_match.url_name == 'detalle' %} activo{% endif %}">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M7 9h10M7 13h6" />
+
+                </svg>
+
+                <span>Incidencias</span>
+
+            </a>
+
+            <a href="{% url 'incidencias:crear' %}"
+                class="navegacion-enlace{% if request.resolver_match.url_name == 'crear' %} activo{% endif %}">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M12 8v8M8 12h8" />
+
+                </svg>
+
+                <span>Nueva incidencia</span>
+
+            </a>
 
                 {% block navegacion %}{% endblock %}
 
