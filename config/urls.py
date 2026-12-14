@@ -23,4 +23,8 @@ urlpatterns = [
     ),
     path("", include("usuarios.urls")),
     path("", include("incidencias.urls")),
+    path(
+        "api/incidencias/",
+        include("inteligencia_artificial.api_urls"),
+    ),
 ]
