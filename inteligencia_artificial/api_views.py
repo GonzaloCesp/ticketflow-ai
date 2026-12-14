@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404
+from collections.abc import Mapping
 
 from rest_framework import generics, status
 from rest_framework.exceptions import ValidationError
@@ -27,7 +28,7 @@ class GenerarAnalisisAPIView(generics.GenericAPIView):
 
         self.check_object_permissions(request, incidencia)
 
-        if request.data:
+        if not isinstance(request.data, Mapping) or request.data:
             raise ValidationError({
                 "detalle": "Esta operación no admite datos de entrada."
             })

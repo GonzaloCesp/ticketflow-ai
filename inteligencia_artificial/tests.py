@@ -405,3 +405,58 @@ class PruebasAPIInteligenciaArtificial(APITestCase):
         self.assertEqual(respuesta.status_code, 201)
         self.assertEqual(AnalisisIA.objects.count(), 1)
         self.servicio_simulado.assert_called_once()
+
+    # IA-19
+    def test_19_rechazo_lista_vacia(self):
+
+        self.autenticar_soporte()
+
+        respuesta = self.client.post(
+            self.url_generar,
+            [],
+            format="json",
+        )
+
+        self.assertEqual(respuesta.status_code, 400)
+        self.assertEqual(AnalisisIA.objects.count(), 0)
+        self.servicio_simulado.assert_not_called()
+
+    # IA-20
+    def test_20_rechazo_valores_json_no_permitidos(self):
+
+        self.autenticar_soporte()
+
+        for contenido in ["false", "0", "null", '""']:
+
+            with self.subTest(contenido=contenido):
+
+                respuesta = self.client.generic(
+                    "POST",
+                    self.url_generar,
+                    contenido,
+                    content_type="application/json",
+                )
+
+                self.assertEqual(
+                    respuesta.status_code,
+                    400,
+                )
+
+        self.assertEqual(AnalisisIA.objects.count(), 0)
+        self.servicio_simulado.assert_not_called()
+
+    # IA-21
+    def test_21_rechazo_json_malformado(self):
+
+        self.autenticar_soporte()
+
+        respuesta = self.client.generic(
+            "POST",
+            self.url_generar,
+            '{"campo":',
+            content_type="application/json",
+        )
+
+        self.assertEqual(respuesta.status_code, 400)
+        self.assertEqual(AnalisisIA.objects.count(), 0)
+        self.servicio_simulado.assert_not_called()
