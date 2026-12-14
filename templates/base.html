@@ -92,6 +92,25 @@
                 <span>Nueva incidencia</span>
 
             </a>
+            {% if perfil == "soporte" %}
+
+            <a href="{% url 'incidencias:categorias' %}"
+                class="navegacion-enlace{% if request.resolver_match.url_name == 'categorias' %} activo{% endif %}">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+
+                    <path d="M3 7V4h7l2 3h9v13H3z" />
+                    <path d="M7 12h10M7 16h6" />
+
+                </svg>
+
+                <span>Categorías</span>
+
+            </a>
+
+            {% endif %}
 
                 {% block navegacion %}{% endblock %}
 

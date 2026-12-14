@@ -31,4 +31,9 @@ urlpatterns = [
         views.editar_incidencia,
         name="editar",
     ),
+    path(
+        "categorias/",
+        views.administrar_categorias,
+        name="categorias",
+    ),
 ]

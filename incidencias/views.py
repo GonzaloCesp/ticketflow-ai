@@ -212,3 +212,37 @@ def editar_incidencia(request, pk):
         "incidencias/crear.html",
         contexto,
     )
+
+
+@login_required
+def administrar_categorias(request):
+    perfil = obtener_perfil(request.user)
+
+    if perfil != "soporte":
+        raise PermissionDenied
+
+    categorias = Categoria.objects.all()
+
+    indicadores = categorias.aggregate(
+        total=Count("id"),
+        activas=Count(
+            "id",
+            filter=Q(activa=True),
+        ),
+        inactivas=Count(
+            "id",
+            filter=Q(activa=False),
+        ),
+    )
+
+    contexto = {
+        "perfil": perfil,
+        "categorias": categorias,
+        "indicadores": indicadores,
+    }
+
+    return render(
+        request,
+        "incidencias/categorias.html",
+        contexto,
+    )

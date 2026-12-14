@@ -1,0 +1,334 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Categorías | TicketFlow AI{% endblock %}
+
+{% block ruta %}Categorías{% endblock %}
+
+{% block contenido %}
+
+<div class="encabezado-pagina encabezado-con-acciones">
+
+    <div>
+
+        <h1>Administración de categorías</h1>
+
+        <p>
+            Gestiona las categorías utilizadas para clasificar
+            las incidencias del sistema.
+        </p>
+
+    </div>
+
+    <button type="button"
+        id="boton-nueva-categoria"
+        class="boton boton-primario"
+        disabled>
+
+        <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+
+            <path d="M12 5v14M5 12h14" />
+
+        </svg>
+
+        Nueva categoría
+
+    </button>
+
+</div>
+
+<div class="resumen-dashboard resumen-categorias">
+
+    <article class="tarjeta indicador">
+
+        <div class="indicador-encabezado">
+
+            <span class="indicador-titulo">
+                Total de categorías
+            </span>
+
+            <span class="indicador-icono indicador-total">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+
+                    <path d="M3 7V4h7l2 3h9v13H3z" />
+
+                </svg>
+
+            </span>
+
+        </div>
+
+        <strong class="indicador-valor">
+            {{ indicadores.total }}
+        </strong>
+
+        <p class="indicador-descripcion">
+            Categorías registradas en el sistema.
+        </p>
+
+    </article>
+
+    <article class="tarjeta indicador">
+
+        <div class="indicador-encabezado">
+
+            <span class="indicador-titulo">
+                Categorías activas
+            </span>
+
+            <span class="indicador-icono indicador-resuelta">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m8 12 3 3 5-6" />
+
+                </svg>
+
+            </span>
+
+        </div>
+
+        <strong class="indicador-valor">
+            {{ indicadores.activas }}
+        </strong>
+
+        <p class="indicador-descripcion">
+            Disponibles para clasificar incidencias.
+        </p>
+
+    </article>
+
+    <article class="tarjeta indicador">
+
+        <div class="indicador-encabezado">
+
+            <span class="indicador-titulo">
+                Categorías inactivas
+            </span>
+
+            <span class="indicador-icono indicador-inactiva">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8 12h8" />
+
+                </svg>
+
+            </span>
+
+        </div>
+
+        <strong class="indicador-valor">
+            {{ indicadores.inactivas }}
+        </strong>
+
+        <p class="indicador-descripcion">
+            No disponibles para nuevas asignaciones.
+        </p>
+
+    </article>
+
+</div>
+
+<section class="tarjeta listado-dashboard">
+
+    <div class="listado-encabezado">
+
+        <h2>Categorías registradas</h2>
+
+        <p>
+            Consulta y administra las categorías del sistema.
+        </p>
+
+    </div>
+
+    {% if categorias %}
+
+    <div class="tabla-contenedor">
+
+        <table class="tabla tabla-categorias">
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Descripción</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for categoria in categorias %}
+
+                <tr>
+
+                    <td class="categoria-nombre">
+                        {{ categoria.nombre }}
+                    </td>
+
+                    <td class="categoria-descripcion">
+                        {{ categoria.descripcion|default:"Sin descripción" }}
+                    </td>
+
+                    <td>
+
+                        {% if categoria.activa %}
+
+                        <span class="etiqueta categoria-activa">
+                            Activa
+                        </span>
+
+                        {% else %}
+
+                        <span class="etiqueta categoria-inactiva">
+                            Inactiva
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div class="categoria-acciones">
+
+                            <button type="button"
+                                class="boton boton-secundario boton-editar-categoria"
+                                data-categoria-id="{{ categoria.pk }}"
+                                data-api-url="{% url 'api_categorias:detalle' categoria.pk %}"
+                                disabled>
+
+                                Editar
+
+                            </button>
+
+                            <button type="button"
+                                class="boton boton-secundario boton-estado-categoria"
+                                data-categoria-id="{{ categoria.pk }}"
+                                data-api-url="{% url 'api_categorias:detalle' categoria.pk %}"
+                                data-nombre="{{ categoria.nombre }}"
+                                data-activa="{{ categoria.activa|yesno:'true,false' }}"
+                                disabled>
+
+                                {% if categoria.activa %}
+                                Desactivar
+                                {% else %}
+                                Reactivar
+                                {% endif %}
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="listado-pie">
+
+        <span>
+            Total de categorías: {{ indicadores.total }}.
+        </span>
+
+    </div>
+
+    {% else %}
+
+    <div class="estado-vacio">
+
+        <span class="estado-vacio-icono">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+
+                <path d="M3 7V4h7l2 3h9v13H3z" />
+
+            </svg>
+
+        </span>
+
+        <h3>No hay categorías registradas</h3>
+
+        <p>
+            Las categorías que registres aparecerán aquí.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<div class="aviso-informativo aviso-categorias">
+
+    <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8"
+        aria-hidden="true">
+
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6M12 7h.01" />
+
+    </svg>
+
+    <p>
+        Desactivar una categoría impide utilizarla en nuevas
+        asignaciones, pero conserva su relación con las
+        incidencias existentes. Puedes reactivarla en
+        cualquier momento.
+    </p>
+
+</div>
+
+<dialog id="modal-categoria" class="modal-categoria" aria-labelledby="titulo-modal-categoria">
+    <form id="formulario-categoria" method="post"
+        data-api-url="{% url 'api_categorias:lista_creacion' %}">
+        {% csrf_token %}
+        <h2 id="titulo-modal-categoria">Nueva categoría</h2>
+        <p>Completa la información de la categoría.</p>
+        <div id="resultado-categoria" class="alerta alerta-error" role="alert" hidden></div>
+        <div class="campo-formulario">
+            <label for="categoria-nombre">Nombre</label>
+            <input id="categoria-nombre" name="nombre" maxlength="100" required autofocus aria-describedby="error-categoria-nombre">
+            <p id="error-categoria-nombre" class="error-campo" hidden></p>
+        </div>
+        <div class="campo-formulario">
+            <label for="categoria-descripcion">Descripción (opcional)</label>
+            <textarea id="categoria-descripcion" name="descripcion" maxlength="500" rows="4" aria-describedby="error-categoria-descripcion"></textarea>
+            <p id="error-categoria-descripcion" class="error-campo" hidden></p>
+        </div>
+        <div class="acciones-formulario">
+            <button type="button" id="cancelar-categoria" class="boton boton-secundario">Cancelar</button>
+            <button type="submit" id="guardar-categoria" class="boton boton-primario">Guardar categoría</button>
+        </div>
+    </form>
+</dialog>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/categorias.js' %}" defer></script>
+{% endblock %}
