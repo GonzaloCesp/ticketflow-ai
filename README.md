@@ -1,0 +1,190 @@
+# TicketFlow AI
+
+Sistema web de gestión de incidencias de soporte informático con integración de inteligencia artificial.
+
+## Descripción
+
+TicketFlow AI permite registrar, consultar, clasificar y gestionar incidencias informáticas mediante una aplicación web. El sistema incorpora un asistente basado en Gemini que propone categorías, prioridades y acciones recomendadas para apoyar al personal de soporte.
+
+Las sugerencias generadas por inteligencia artificial requieren revisión humana y no modifican automáticamente las incidencias.
+
+## Funcionalidades
+
+- Autenticación mediante sesiones y control de acceso por perfiles.
+- Registro, consulta y seguimiento de incidencias.
+- Clasificación por categoría, prioridad y estado.
+- Administración de categorías.
+- Indicadores, búsqueda, filtros y paginación.
+- Generación de sugerencias mediante inteligencia artificial.
+- Historial de análisis asociados a cada incidencia.
+- Validación de datos y pruebas automatizadas.
+
+## Tecnologías
+
+| Tecnología | Versión o descripción |
+|---|---|
+| Python | 3.13.5 |
+| Django | 5.2.20 |
+| Django REST Framework | 3.18.3 |
+| SQLite | Base de datos relacional |
+| Google Gen AI SDK | 3.8.0 |
+| Pydantic | 2.14.4 |
+| python-dotenv | 1.2.4 |
+| HTML, CSS y JavaScript | Interfaz web |
+| Git | Control de versiones |
+
+## Arquitectura
+
+La aplicación utiliza una arquitectura monolítica modular basada en el patrón MVT de Django, complementada con una API REST y una capa de servicios para la integración con inteligencia artificial.
+
+El proyecto se organiza en tres aplicaciones principales:
+
+- `usuarios`: autenticación y perfiles funcionales.
+- `incidencias`: gestión de incidencias, categorías e interfaces.
+- `inteligencia_artificial`: integración con Gemini, validación de respuestas e historial de análisis.
+
+## Estructura del proyecto
+
+```
+TicketFlowAI/
+├── config/
+├── usuarios/
+├── incidencias/
+├── inteligencia_artificial/
+├── templates/
+├── static/
+├── docs/
+├── .env.example
+├── .gitignore
+├── manage.py
+├── requirements.txt
+└── README.md
+```
+
+## Instalación y configuración
+
+Los siguientes comandos corresponden a un entorno Windows con PowerShell.
+
+### 1. Crear y activar el entorno virtual
+
+Desde la carpeta raíz del proyecto:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 2. Instalar las dependencias
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 3. Configurar las variables de entorno
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Generar una clave secreta de Django:
+
+```powershell
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Completar el archivo `.env` con los valores correspondientes:
+
+```dotenv
+SECRET_KEY=
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+La variable `SECRET_KEY` debe contener la clave generada anteriormente. Para utilizar el asistente de inteligencia artificial se requiere una clave válida de Gemini y acceso al modelo configurado.
+
+El archivo `.env` no debe incorporarse al repositorio ni distribuirse con el proyecto.
+
+### 4. Inicializar la base de datos
+
+```powershell
+python manage.py migrate
+python manage.py crear_grupos
+python manage.py cargar_categorias
+```
+
+### 5. Crear un administrador
+
+```powershell
+python manage.py createsuperuser
+```
+
+### 6. Iniciar el servidor de desarrollo
+
+```powershell
+python manage.py runserver --noreload
+```
+
+Direcciones de acceso:
+
+- Aplicación: http://127.0.0.1:8000/
+- Administración: http://127.0.0.1:8000/admin/
+
+Desde el panel administrativo se deben crear las cuentas de usuario y asignarles uno de los grupos funcionales: `Solicitantes` o `Soporte`.
+
+Las cuentas funcionales no requieren privilegios administrativos.
+
+## Perfiles de usuario
+
+### Solicitantes
+
+Pueden registrar incidencias, consultar sus propios registros y editar el título y la descripción de aquellas que se encuentren pendientes.
+
+### Soporte
+
+Puede consultar todas las incidencias, gestionar su clasificación, actualizar estados, registrar resoluciones, eliminar incidencias, administrar categorías y utilizar el asistente de inteligencia artificial.
+
+## Inteligencia artificial
+
+La integración con Gemini se utiliza para generar sugerencias de categoría, prioridad y acciones recomendadas.
+
+Antes de enviar los datos al servicio externo, se aplica un proceso de sanitización destinado a reducir la exposición de información sensible. Las respuestas se validan mediante Pydantic y reglas de negocio antes de almacenarse.
+
+La clasificación definitiva depende del personal de soporte. Si el servicio de inteligencia artificial no está disponible, la gestión manual de incidencias puede continuar.
+
+## Pruebas automatizadas
+
+Para ejecutar el conjunto completo de pruebas:
+
+```powershell
+python manage.py test
+```
+
+Para verificar la configuración del proyecto:
+
+```powershell
+python manage.py check
+```
+
+Las pruebas cubren autenticación, permisos, API REST, validaciones, reglas de negocio, interfaces, seguridad e integración con inteligencia artificial.
+
+Las pruebas automatizadas del servicio de IA utilizan respuestas controladas para evitar depender de solicitudes reales a Gemini.
+
+## Seguridad
+
+El proyecto incorpora controles de autenticación, autorización por perfil, protección CSRF, validación de entradas, consultas mediante ORM, escape de contenido HTML y protección de credenciales mediante variables de entorno.
+
+La configuración de seguridad distingue entre los entornos de desarrollo y producción. Una publicación real requiere configurar HTTPS, dominios autorizados y mecanismos adicionales de protección.
+
+## Documentación adicional
+
+- [Documentación de la API REST](docs/API_REST.md).
+- [Diagrama de arquitectura](docs/arquitectura.svg).
+
+## Autor
+
+Gonzalo Céspedes.
+
+Proyecto académico desarrollado para la asignatura Framework de Desarrollo e Inteligencia Artificial, Universidad Mayor, 2026.
