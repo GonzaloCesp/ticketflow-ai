@@ -210,12 +210,12 @@
             Mostrando {{ cantidad_mostrada }}
             incidencia{{ cantidad_mostrada|pluralize }}.
 
-            {% if pagina %}
+            {% if pagina != None %}
             Total de coincidencias: {{ pagina.paginator.count }}.
             {% endif %}
         </span>
 
-        {% if not pagina %}
+        {% if pagina == None %}
 
         <a href="{% url 'incidencias:listado' %}"
             class="enlace-incidencia">
