@@ -130,12 +130,6 @@ def analizar_incidencia(incidencia):
             "del servicio de inteligencia artificial."
         ) from error
 
-    except Exception as error:
-        raise ErrorServicioIA(
-            "No fue posible obtener una respuesta "
-            "del servicio de inteligencia artificial."
-        ) from error
-
     if not texto_respuesta or not texto_respuesta.strip():
         raise ErrorServicioIA(
             "El servicio de inteligencia artificial "
