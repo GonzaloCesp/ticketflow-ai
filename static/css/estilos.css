@@ -1702,3 +1702,200 @@ textarea {
 .modal-categoria [hidden] {
     display: none !important;
 }
+
+
+/* ========================================
+   21. Asistente de inteligencia artificial
+   ======================================== */
+
+.asistente-ia {
+    border-color: #bfdbfe;
+}
+
+.asistente-ia [hidden] {
+    display: none !important;
+}
+
+.ia-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.ia-icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--color-primario-suave);
+    color: var(--color-primario);
+}
+
+.ia-icono svg {
+    width: 26px;
+    height: 26px;
+}
+
+.ia-encabezado h2 {
+    margin: 0 0 4px;
+    padding: 0;
+    border: 0;
+}
+
+.ia-encabezado p {
+    margin: 0;
+    color: var(--color-texto-secundario);
+    font-size: 13px;
+}
+
+.ia-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.ia-acciones svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ia-resultado {
+    margin-top: 20px;
+    padding: 24px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    background: #f8fafc;
+}
+
+.ia-resultado h3 {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.ia-clasificacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.ia-clasificacion strong {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.ia-campo-titulo {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-texto-secundario);
+    font-size: 13px;
+}
+
+.ia-recomendaciones {
+    margin: 0 0 20px;
+    padding-left: 24px;
+}
+
+.ia-recomendaciones li {
+    margin-bottom: 10px;
+    padding-left: 4px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.ia-metadatos {
+    margin: 16px 0;
+    color: var(--color-texto-secundario);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.ia-resultado .boton {
+    margin-top: 8px;
+    color: var(--color-primario);
+}
+
+.ia-aviso {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ia-historial {
+    padding-top: 20px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.ia-historial summary {
+    cursor: pointer;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#ia-cantidad-historial {
+    margin-left: 6px;
+    color: var(--color-texto-secundario);
+    font-weight: 400;
+}
+
+.ia-listado-historial {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.ia-historial-elemento {
+    padding: 16px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-pequeno);
+    background: #f8fafc;
+}
+
+.ia-historial-elemento summary {
+    font-size: 13px;
+}
+
+.ia-historial-contenido {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.ia-historial-contenido .ia-metadatos {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+
+    .ia-encabezado {
+        align-items: flex-start;
+    }
+
+    .ia-encabezado h2 {
+        font-size: 16px;
+    }
+
+    .ia-clasificacion {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .ia-resultado {
+        padding: 16px;
+    }
+
+    .ia-acciones .boton,
+    .ia-resultado .boton {
+        width: 100%;
+    }
+}

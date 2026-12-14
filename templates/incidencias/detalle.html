@@ -139,11 +139,13 @@
 
         </section>
 
-    {% if perfil == "soporte" %}
+        {% if perfil == "soporte" %}
 
-    {% include "incidencias/componentes/gestion_incidencia.html" %}
+        {% include "incidencias/componentes/asistente_ia.html" %}
 
-    {% endif %}
+        {% include "incidencias/componentes/gestion_incidencia.html" %}
+
+        {% endif %}
 
 </div>
 
@@ -154,6 +156,8 @@
 {% if perfil == "soporte" %}
 
 <script src="{% static 'js/gestion_incidencia.js' %}" defer></script>
+
+<script src="{% static 'js/asistente_ia.js' %}" defer></script>
 
 {% endif %}
 

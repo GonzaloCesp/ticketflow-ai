@@ -43,6 +43,7 @@
                     {% for categoria in categorias_activas %}
 
                     <option value="{{ categoria.pk }}"
+                        data-categoria-nombre="{{ categoria.nombre }}"
                         {% if incidencia.categoria_id == categoria.pk %}selected{% endif %}>
                         {{ categoria.nombre }}
                     </option>

@@ -1,0 +1,130 @@
+
+<section class="tarjeta detalle-tarjeta asistente-ia"
+    id="asistente-ia"
+    data-api-generar="{% url 'api_inteligencia_artificial:generar' incidencia.pk %}"
+    data-api-historial="{% url 'api_inteligencia_artificial:historial' incidencia.pk %}">
+
+    <div class="ia-encabezado">
+
+        <div class="ia-icono">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+
+                <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z" />
+
+            </svg>
+        </div>
+
+        <div>
+            <h2>Asistente de inteligencia artificial</h2>
+            <p>Análisis de incidencias mediante Gemini</p>
+        </div>
+
+    </div>
+
+    <p class="detalle-texto-secundario">
+        Genera sugerencias de clasificación y acciones recomendadas
+        para facilitar la resolución de la incidencia.
+    </p>
+
+    <div class="ia-acciones">
+
+        <button type="button"
+            id="boton-generar-ia"
+            class="boton boton-primario"
+            disabled>
+
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+
+                <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z" />
+
+            </svg>
+
+            <span>Generar análisis</span>
+
+        </button>
+
+    </div>
+
+    <div id="mensaje-ia"
+        class="alerta"
+        role="status"
+        aria-live="polite"
+        hidden>
+    </div>
+
+    <div id="resultado-ia" class="ia-resultado" hidden>
+
+        <h3>Último análisis</h3>
+
+        <div class="ia-clasificacion">
+
+            <div>
+                <span class="ia-campo-titulo">
+                    Categoría sugerida
+                </span>
+
+                <strong id="ia-categoria"></strong>
+            </div>
+
+            <div>
+                <span class="ia-campo-titulo">
+                    Prioridad sugerida
+                </span>
+
+                <span id="ia-prioridad"
+                    class="etiqueta">
+                </span>
+            </div>
+
+        </div>
+
+        <h3>Acciones recomendadas</h3>
+
+        <ol id="ia-recomendaciones"
+            class="ia-recomendaciones">
+        </ol>
+
+        <p id="ia-metadatos"
+            class="ia-metadatos">
+        </p>
+
+        <button type="button"
+            id="boton-aplicar-ia"
+            class="boton boton-secundario"
+            disabled>
+
+            Aplicar sugerencias al formulario
+
+        </button>
+
+    </div>
+
+    <div class="alerta warning ia-aviso">
+        Las sugerencias generadas por inteligencia artificial
+        deben ser revisadas por el personal de soporte.
+        No se aplican ni guardan automáticamente en la incidencia.
+    </div>
+
+    <details class="ia-historial">
+
+        <summary>
+            Historial de análisis
+            <span id="ia-cantidad-historial"></span>
+        </summary>
+
+        <div id="ia-listado-historial"
+            class="ia-listado-historial">
+
+            <p class="detalle-texto-secundario">
+                Consultando historial...
+            </p>
+
+        </div>
+
+    </details>
+
+</section>

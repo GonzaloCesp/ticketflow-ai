@@ -122,8 +122,34 @@ if (formularioGestion) {
 
         operacionEnCurso = bloqueada;
 
+        formularioGestion.dataset.operacionEnCurso =
+            String(bloqueada);
+
         botonGuardar.disabled = bloqueada;
         botonEliminar.disabled = bloqueada;
+
+        const botonIA = document.getElementById(
+            "boton-generar-ia"
+        );
+
+        const botonAplicarIA = document.getElementById(
+            "boton-aplicar-ia"
+        );
+
+        const resultadoIA = document.getElementById(
+            "resultado-ia"
+        );
+
+        if (botonIA) {
+
+            botonIA.disabled = bloqueada;
+        }
+
+        if (botonAplicarIA && resultadoIA) {
+
+            botonAplicarIA.disabled =
+                bloqueada || resultadoIA.hidden;
+        }
     }
 
     formularioGestion.addEventListener(
@@ -132,7 +158,11 @@ if (formularioGestion) {
 
             evento.preventDefault();
 
-            if (operacionEnCurso) {
+            if (
+                operacionEnCurso ||
+                document.getElementById("asistente-ia")
+                    ?.getAttribute("aria-busy") === "true"
+            ) {
                 return;
             }
 
@@ -233,7 +263,11 @@ if (formularioGestion) {
         "click",
         async function () {
 
-            if (operacionEnCurso) {
+            if (
+                operacionEnCurso ||
+                document.getElementById("asistente-ia")
+                    ?.getAttribute("aria-busy") === "true"
+            ) {
                 return;
             }
 
