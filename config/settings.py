@@ -162,3 +162,7 @@ REST_FRAMEWORK = {
 LOGIN_URL = 'usuarios:login'
 LOGIN_REDIRECT_URL = 'incidencias:dashboard'
 LOGOUT_REDIRECT_URL = 'usuarios:login'
+
+# Configuración de inteligencia artificial
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '').strip()
+GEMINI_MODEL = os.getenv('GEMINI_MODEL', '').strip()
