@@ -123,6 +123,7 @@ TicketFlowAI/
 ├── templates/
 ├── static/
 ├── docs/
+├── capturas/
 ├── .env.example
 ├── .gitignore
 ├── manage.py
@@ -278,6 +279,11 @@ La configuración de seguridad distingue entre los entornos de desarrollo y prod
 
 ## Autor
 
-Gonzalo Céspedes.
+**Gonzalo Céspedes Cuéllar**
 
-Proyecto académico desarrollado para la asignatura Framework de Desarrollo e Inteligencia Artificial, Universidad Mayor, 2026.
+Estudiante de Técnico Universitario en Programación Computacional — Universidad Mayor.
+
+Proyecto desarrollado individualmente para la asignatura Framework de Desarrollo e Inteligencia Artificial, diciembre de 2026.
+
+- [GitHub](https://github.com/GonzaloCesp)
+- [LinkedIn](https://www.linkedin.com/in/gonzalocesp/)
