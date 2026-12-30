@@ -1,12 +1,27 @@
-# TicketFlow AI
+# TicketFlow AI: Sistema de Gestión de Incidencias con IA
 
-Sistema web de gestión de incidencias de soporte informático con integración de inteligencia artificial.
+**Desarrollo individual | Diciembre de 2026 | Proyecto académico**
 
-## Descripción
+TicketFlow AI es una aplicación web orientada a centralizar la gestión de incidencias de soporte informático, incorporando inteligencia artificial para asistir en su clasificación, priorización y resolución.
 
-TicketFlow AI permite registrar, consultar, clasificar y gestionar incidencias informáticas mediante una aplicación web. El sistema incorpora un asistente basado en Gemini que propone categorías, prioridades y acciones recomendadas para apoyar al personal de soporte.
+El sistema integra Google Gemini para sugerir categorías, niveles de prioridad y acciones recomendadas, manteniendo la revisión humana y el control de las decisiones por parte del personal de soporte.
 
-Las sugerencias generadas por inteligencia artificial requieren revisión humana y no modifican automáticamente las incidencias.
+**Tecnologías principales:** Python · Django · Django REST Framework · SQLite · JavaScript · Google Gemini
+
+![Pruebas](https://img.shields.io/badge/Pruebas-262_aprobadas-brightgreen)
+![Cobertura](https://img.shields.io/badge/Cobertura-96%25-brightgreen)
+![API](https://img.shields.io/badge/API-REST-blue)
+![IA](https://img.shields.io/badge/IA-Google_Gemini-4285F4)
+
+![Panel principal de TicketFlow AI](capturas/02-dashboard-soporte.png)
+
+## Contexto del proyecto
+
+TicketFlow AI surge como un proyecto académico orientado a resolver la necesidad de organizar, clasificar y gestionar solicitudes de soporte informático mediante una plataforma centralizada.
+
+El desarrollo integra una interfaz web, una API REST, persistencia de datos, autenticación de usuarios, control de acceso por perfiles y un servicio de inteligencia artificial.
+
+El proyecto fue desarrollado de manera individual, abarcando el diseño de la solución, la implementación frontend y backend, la integración de servicios externos, las pruebas automatizadas y la documentación técnica.
 
 ## Funcionalidades
 
