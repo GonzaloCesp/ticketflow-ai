@@ -241,6 +241,30 @@ Las pruebas cubren autenticación, permisos, API REST, validaciones, reglas de n
 
 Las pruebas automatizadas del servicio de IA utilizan respuestas controladas para evitar depender de solicitudes reales a Gemini.
 
+### Resultados obtenidos
+
+La versión final del proyecto fue sometida a pruebas automatizadas y verificaciones de configuración y dependencias.
+
+| Indicador | Resultado |
+|---|---:|
+| Pruebas automatizadas ejecutadas | 262 |
+| Pruebas aprobadas | 262 |
+| Tasa de aprobación | 100 % |
+| Tiempo de ejecución | 9,691 segundos |
+| Cobertura global de código | 96 % |
+| Cobertura de sentencias | 97 % |
+| Cobertura de ramas | 92 % |
+
+#### Ejecución de pruebas automatizadas
+
+![Resultados de las pruebas automatizadas](capturas/10-pruebas-automatizadas.png)
+
+#### Informe de cobertura de código
+
+![Informe de cobertura de código](capturas/11-cobertura-codigo.png)
+
+Los resultados permiten respaldar el funcionamiento de las funcionalidades evaluadas, incluyendo las reglas de negocio, los permisos de acceso, las validaciones de datos y la integración con inteligencia artificial.
+
 ## Seguridad
 
 El proyecto incorpora controles de autenticación, autorización por perfil, protección CSRF, validación de entradas, consultas mediante ORM, escape de contenido HTML y protección de credenciales mediante variables de entorno.
