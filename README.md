@@ -48,6 +48,60 @@ El proyecto fue desarrollado de manera individual, abarcando el diseño de la so
 | HTML, CSS y JavaScript | Interfaz web |
 | Git | Control de versiones |
 
+## Galería de capturas
+
+### Interfaz y funcionalidades
+
+#### Inicio de sesión
+
+![Inicio de sesión](capturas/01-login.png)
+
+#### Panel del solicitante
+
+Consulta de incidencias propias, indicadores de estado y filtros de búsqueda.
+
+![Panel del solicitante](capturas/09-dashboard-solicitante.png)
+
+#### Validación de formularios
+
+Validación de los datos ingresados durante el registro de incidencias.
+
+![Validación de formularios](capturas/04-validacion-formulario.png)
+
+#### Gestión de incidencias
+
+Clasificación, actualización de estado y registro de resoluciones.
+
+![Gestión de incidencias](capturas/07-gestion-incidencia.png)
+
+#### Administración de categorías
+
+Gestión de las categorías utilizadas para clasificar las solicitudes de soporte.
+
+![Administración de categorías](capturas/08-categorias.png)
+
+### Integración con inteligencia artificial
+
+#### Asistente basado en Google Gemini
+
+Generación de sugerencias de categoría, prioridad y acciones recomendadas, sujetas a revisión humana.
+
+![Asistente de inteligencia artificial](capturas/05-asistente-ia.png)
+
+### API REST
+
+#### Creación de incidencias
+
+Registro de incidencias mediante solicitudes HTTP y respuestas en formato JSON.
+
+![API REST - Creación de incidencias](capturas/03-api-creacion-incidencia.png)
+
+#### Historial de análisis de inteligencia artificial
+
+Consulta de los análisis generados y almacenados para cada incidencia.
+
+![API REST - Historial de análisis](capturas/06-api-historial-ia.png)
+
 ## Arquitectura
 
 La aplicación utiliza una arquitectura monolítica modular basada en el patrón MVT de Django, complementada con una API REST y una capa de servicios para la integración con inteligencia artificial.
